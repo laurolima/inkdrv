@@ -1,0 +1,5 @@
+[toolchain]
+channel = "nightly-2026-11-15"
+components = ["rust-src", "clippy", "rustfmt"]
+targets = ["armv7a-none-eabi", "armv7-unknown-linux-musleabihf"]
+profile = "minimal"

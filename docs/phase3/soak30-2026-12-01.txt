@@ -1,0 +1,18 @@
+start: 16:02:10 bat 2800 soc 37925 underrun-lines 16
+trail page up
+min 10: 16:12:17 bat 2900 soc 44778 underrun-lines 16
+min 20: 16:22:21 bat 2900 soc 44778 underrun-lines 16
+end: 16:32:25 bat 2900 soc 39171 underrun-lines 16
+frames 241528 (7.45 ms each, 3 missed), underruns 0, 1800.3 s
+LUTs started 53043 (active 0, starve 0), px started 194719106 parked 150337142 retargeted 44381964
+tick avg 155 us max 1285 us; ingest avg 714 us max 9082 us; submit->start latency avg 3996 us max 9573 us (53043 samples)
+53042 app frames submitted
+rc 0
+frames 241528 (7.45 ms each, 3 missed), underruns 0, 0.0 s
+LUTs started 53043 (active 0, starve 0), px started 194719106 parked 150337142 retargeted 44381964
+tick avg 155 us max 1285 us; ingest avg 714 us max 9082 us; submit->start latency avg 3996 us max 9573 us (53043 samples)
+      3 State:	S (sleeping)
+== trail after 30 min:
+page 157.4 markers 49.2: mean |diff| 0.007 of full contrast; pixels off by >5% 0.00%, >10% 0.00%, >20% 0.00%
+residue toward the square's ink (+), 9x9 blur: p1 -0.009 p10 -0.009 median +0.000 p90 +0.018 p99 +0.018
+== kmsg: 1 lines

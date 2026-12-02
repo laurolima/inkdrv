@@ -1,0 +1,18 @@
+# Rust builds
+/target/
+
+# Kernel module builds (kmod/build.sh, probe/build.sh)
+*.o
+*.o_shipped
+*.ko
+*.mod.c
+.*.cmd
+modules.order
+Module.symvers
+.tmp_versions/
+
+# Python caches
+__pycache__/
+
+# Plugin package (koplugin/build.sh)
+/koplugin/dist/

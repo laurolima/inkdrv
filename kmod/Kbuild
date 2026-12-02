@@ -1,0 +1,3 @@
+obj-m := inkdrv.o
+inkdrv-y := c/ink_main.o c/ink_stock.o ink_rs.o
+ccflags-y := -I$(src)/c -std=gnu89 -Wall

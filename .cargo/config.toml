@@ -1,0 +1,8 @@
+# Kernel code: A32, soft-float ABI, no NEON/VFP outside neon.rs (checked by kmod/check_ko.sh).
+[target.armv7a-none-eabi]
+rustflags = ["-C", "force-unwind-tables=no", "-C", "relocation-model=static"]
+
+# Userspace tools: static musl binaries, linked by rust-lld (no cross gcc needed).
+[target.armv7-unknown-linux-musleabihf]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes", "-C", "target-cpu=cortex-a9"]
