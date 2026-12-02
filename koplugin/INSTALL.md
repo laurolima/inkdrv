@@ -1,6 +1,6 @@
 # Fast refresh (inkdrv) for KOReader
 
-Faster e-ink page turns and UI on the **Kindle Basic 3**. A small kernel driver takes over the display for KOReader's non-flashing refreshes. It drives only the pixels that change, 136 times a second, in black and white or in 8 gray tones. Flashing refreshes stay with Amazon's driver at full quality.
+Faster e-ink page turns and UI on the **Kindle Basic 3**. A small kernel driver takes over the display for KOReader's non-flashing refreshes. It drives only the pixels that change, 136 times a second, in 8 gray tones or in black and white. Flashing refreshes stay with Amazon's driver at full quality.
 
 ## Requirements
 
@@ -13,7 +13,8 @@ Faster e-ink page turns and UI on the **Kindle Basic 3**. A small kernel driver 
 2. Unzip `inkdrv-<version>.zip` at the root of the Kindle drive. It adds the folder `koreader/plugins/inkdrv.koplugin`.
 3. Eject the Kindle and restart KOReader.
 4. Open **Screen** in the top menu and tick **Fast refresh (inkdrv)**. The screen flashes once.
-5. Optional: tick **Fast refresh: 8 gray tones** for smooth text edges and gray images. Without it, everything is black and white, with dithered grays.
+
+It draws in **8 gray tones** by default: smooth text edges and gray images. For black and white with dithered grays (changes settle a little faster), untick **Fast refresh: 8 gray tones**.
 
 Updating works the same way: unzip the new version over the old one, restart KOReader, then untick and re-tick **Fast refresh (inkdrv)** to load the new driver.
 

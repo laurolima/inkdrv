@@ -2,9 +2,9 @@
 # Installs or updates dist/inkdrv.koplugin on the Kindle, also while KOReader
 # runs (it takes effect at KOReader's next start).
 #
-#   sh install.sh [root@HOST]        (default ${KINDLE_SSH:-root@kindle}, ssh port 2222)
+#   sh install.sh [root@HOST]        (default: $KINDLE_SSH, else root@kindle; ssh port 2222)
 #
-# As kdc/koreader/install.sh: files are staged on the same FAT mount
+# Files are staged on the same FAT mount
 # (fuse.fsp) and renamed into place; a file a process has open is never
 # replaced (on fuse.fsp that pulls it from under the process); the installed
 # files are backed up to /mnt/us/inkdrv/backup/; inkdrv.log stays; MD5SUMS

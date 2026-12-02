@@ -1,2 +1,0 @@
-obj-m := inkprobe.o
-ccflags-y := -Wall

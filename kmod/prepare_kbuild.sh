@@ -5,11 +5,11 @@
 #    (symvers/device.symvers, via symvers/harvest_crcs.py), plus CRCs that
 #    genksyms computes in this tree for exports no device module uses.
 # The computed CRCs are cross-checked against every harvested one first.
-# Usage (dev toolbox): KBUILD=<dir> KINDLE_TC=<kindlehf bin dir> prepare_kbuild.sh
+# Usage: KSRC=<Amazon linux-4.1.15> KBUILD=<dir> KINDLE_TC=<kindlehf bin dir> prepare_kbuild.sh
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-root=$here/../..
-src=$root/amazon-src/linux-4.1.15
+src=${KSRC:?set KSRC to the Amazon linux-4.1.15 source, see README}
+: "${KBUILD:?set KBUILD to a build directory}" "${KINDLE_TC:?set KINDLE_TC to the kindlehf toolchain bin directory}"
 cross=$KINDLE_TC/arm-kindlehf-linux-gnueabihf-
 mk() { make -s -C "$src" O="$KBUILD" ARCH=arm CROSS_COMPILE="$cross" HOSTCFLAGS=-fcommon "$@"; }
 
@@ -26,7 +26,7 @@ objs="kernel/kallsyms.o mm/vmalloc.o kernel/time/hrtimer.o drivers/clk/clk.o
  lib/div64.o lib/vsprintf.o lib/string.o fs/libfs.o"
 
 mkdir -p "$KBUILD"
-zcat "$root/driver/device/config-4.1.15-lab126.gz" > "$KBUILD/.config"
+zcat "$here/config-4.1.15-lab126.gz" > "$KBUILD/.config"
 mk olddefconfig
 mk -j"$(nproc)" modules_prepare
 # shellcheck disable=SC2086

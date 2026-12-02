@@ -1,17 +1,19 @@
 #!/bin/sh
 # Builds inkdrv.ko: the Rust core as one relocatable object, then Kbuild.
 # Needs: KBUILD (prepared kernel tree, see prepare_kbuild.sh) and
-# KINDLE_TC (koxtoolchain kindlehf bin directory). Run inside the dev toolbox.
+# KINDLE_TC (koxtoolchain kindlehf bin directory), and KSRC (Amazon's
+# linux-4.1.15 source, the one KBUILD was prepared from).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 ws=$here/..
-src=$ws/../amazon-src/linux-4.1.15
+src=${KSRC:?set KSRC to the Amazon linux-4.1.15 source, see README}
+: "${KBUILD:?set KBUILD (prepare_kbuild.sh)}" "${KINDLE_TC:?set KINDLE_TC to the kindlehf toolchain bin directory}"
 cross=$KINDLE_TC/arm-kindlehf-linux-gnueabihf-
 target=armv7a-none-eabi
 lib=$ws/target/$target/release/libinkrs.a
 rm -f "$here/inkdrv.ko" "$here/ink_rs.o_shipped"  # never ship a stale binary
 
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 (cd "$ws" && cargo build -q -p inkrs --release --target $target)
 
 # Pull in only what the ink_rs_* API needs, then make everything else local.

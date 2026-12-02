@@ -3,17 +3,17 @@
 # and packs dist/inkdrv-<VERSION>.zip (unzip at the Kindle's root: it holds
 # koreader/plugins/inkdrv.koplugin/) with dist/SHA256SUMS.
 #
-#   KBUILD=<kernel tree> KINDLE_TC=<toolchain bin> ./release.sh
+#   KSRC=<kernel source> KBUILD=<kernel build dir> KINDLE_TC=<toolchain bin> ./release.sh
 #
-# Run inside the dev toolbox, like kmod/build.sh (see README, "Build").
+# Same environment as kmod/build.sh (see README, "Build").
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
-: "${KBUILD:?set KBUILD (kmod/prepare_kbuild.sh)}" "${KINDLE_TC:?set KINDLE_TC to the kindlehf toolchain bin folder}"
+: "${KSRC:?set KSRC (see README)}" "${KBUILD:?set KBUILD (kmod/prepare_kbuild.sh)}" "${KINDLE_TC:?set KINDLE_TC to the kindlehf toolchain bin folder}"
 V=$(cat VERSION)
 [ -z "$(git status --porcelain 2>/dev/null)" ] || echo "release.sh: warning: uncommitted changes (the build is marked -dirty)"
 
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 cargo test -q --release -p inkcore -p inksim
 kmod/build.sh
 sh koplugin/build.sh

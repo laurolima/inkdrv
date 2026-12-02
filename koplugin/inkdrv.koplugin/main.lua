@@ -16,11 +16,11 @@ if not Device:isKindle() then
     return { disabled = true }
 end
 
-local Drv = require("inkfb")
-Drv.gray = G_reader_settings:isTrue(GRAY)
-
 local SETTING = "inkdrv_enabled"
-local GRAY = "inkdrv_gray"
+local GRAY = "inkdrv_gray"     -- 8 gray tones; on unless the user unticked it
+
+local Drv = require("inkfb")
+Drv.gray = G_reader_settings:nilOrTrue(GRAY)
 local started = false   -- process-wide: FileManager and ReaderUI each make an instance
 
 -- KOReader UI settings that work against fast refresh, set while the box is
@@ -119,7 +119,7 @@ function InkDrv:addToMainMenu(menu_items)
     menu_items.inkdrv = {
         text = _("Fast refresh (inkdrv)"),
         sorting_hint = "screen",
-        help_text = _([[Drives the e-ink panel through the inkdrv kernel driver: only the pixels that change, in black and white, 136 times a second. Changes start to show within a few milliseconds. Gray is dithered. Flashing refreshes still use the stock waveforms at full quality.
+        help_text = _([[Drives the e-ink panel through the inkdrv kernel driver: only the pixels that change, in 8 gray tones (or black and white), 136 times a second. Changes start to show within a few milliseconds. Flashing refreshes still use the stock waveforms at full quality.
 
 While this is on, it also turns off "Flash buttons and menu items" and turns on "Avoid mandatory black flashes in UI" (Screen → E-ink settings). Your own values come back when you untick it.
 
@@ -139,7 +139,7 @@ Long-press for status.]]),
     menu_items.inkdrv_gray = {
         text = _("Fast refresh: 8 gray tones"),
         sorting_hint = "screen",
-        help_text = _([[With Fast refresh (inkdrv) on: draw 8 gray tones instead of black and white. Text keeps smooth edges and images show gray (dithered between neighbouring tones). Gray changes take a little longer to settle than black and white.]]),
+        help_text = _([[On by default. With Fast refresh (inkdrv) on: draw 8 gray tones. Text keeps smooth edges and images show gray (dithered between neighbouring tones). Untick for black and white, with dithered grays: changes settle a little faster.]]),
         checked_func = function() return Drv.gray end,
         enabled_func = function() return Drv.active end,
         keep_menu_open = true,

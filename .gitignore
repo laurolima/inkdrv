@@ -1,7 +1,7 @@
 # Rust builds
 /target/
 
-# Kernel module builds (kmod/build.sh, probe/build.sh)
+# Kernel module builds (kmod/build.sh)
 *.o
 *.o_shipped
 *.ko
@@ -20,6 +20,7 @@ __pycache__/
 # Releases (release.sh)
 /dist/
 
-# Camera photos stay private (not published)
-/docs/**/*.png
-/docs/**/*.jpg
+# Development record, measurements, hardware probes and calibration scripts
+# (kept locally, not published)
+/docs/
+/probe/
