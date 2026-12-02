@@ -19,3 +19,7 @@ __pycache__/
 
 # Releases (release.sh)
 /dist/
+
+# Camera photos stay private (not published)
+/docs/**/*.png
+/docs/**/*.jpg

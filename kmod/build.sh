@@ -33,4 +33,9 @@ rm -f "$here/ink_rs.full.o"
 
 make -s -C "$src" O="$KBUILD" ARCH=arm CROSS_COMPILE="$cross" \
 	HOSTCFLAGS=-fcommon M="$here" modules
+# Debug info carries the build machine's paths; the module ships without it.
+"${cross}strip" --strip-debug "$here/inkdrv.ko"
+if "${cross}strings" -n 6 "$here/inkdrv.ko" | grep -E "$HOME|$ws|$src|$KBUILD|/home/" >&2; then
+	echo "build paths left in inkdrv.ko (above)" >&2; rm -f "$here/inkdrv.ko"; exit 1
+fi
 "$here/check_ko.sh" "$here/inkdrv.ko"

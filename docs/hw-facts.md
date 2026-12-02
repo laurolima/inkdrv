@@ -151,7 +151,7 @@ The run 1 lockup before this (a watchdog reboot, which never reproduced with the
 - The stock driver draws 24 px corner markers and a 36 px reference strip (target tone) beside each patch.
 - Our waveform gives patch k exactly k frames toward black, from white.
 - Each patch is read as (S − P) / (S − R): S is the white strip just above it, R its own reference strip, in the same photo. This cancels the room's uneven light and glare; ±0.05 is the noise floor (readings of the "before" photo).
-- Raw readings and photos: `docs/phase2/`.
+- Raw readings: `docs/phase2/` (the camera photos are not published).
 
 **Changing the pixel clock:**
 - epdc_pix and epdc_podf are CLK_SET_RATE_GATE, so the rate changes only while unprepared: disable, `clk_set_rate`, enable.
