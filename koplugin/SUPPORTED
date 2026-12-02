@@ -1,0 +1,8 @@
+# What this build of inkdrv.ko was built and validated for. The plugin's
+# setup refuses to load the module on anything else (a kernel module only
+# loads on the exact kernel build it was compiled against).
+device=Kindle Basic 3 (10th generation, 2019; i.MX6SLL)
+firmware=5.16.21
+kernel_release=4.1.15-lab126
+kernel_version=#1 SMP PREEMPT Mon Aug 19 05:28:51 UTC 2024
+soc=fsl,imx6sll

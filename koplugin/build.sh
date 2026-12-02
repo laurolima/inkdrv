@@ -9,6 +9,12 @@ KO=$HERE/../kmod/inkdrv.ko
 rm -rf "$OUT"
 mkdir -p "$OUT/bin"
 cp "$HERE"/inkdrv.koplugin/*.lua "$HERE"/inkdrv.koplugin/inkdrv.sh "$OUT/"
+cp "$HERE/SUPPORTED" "$HERE/../VERSION" "$OUT/"
+# Which source this is: commit, -dirty if uncommitted changes went in.
+rev=$(git -C "$HERE/.." rev-parse --short HEAD 2>/dev/null || echo unknown)
+[ -z "$(git -C "$HERE/.." status --porcelain 2>/dev/null)" ] || rev=$rev-dirty
+echo "$(cat "$HERE/../VERSION") $rev $(date -u +%Y-%m-%d)" > "$OUT/BUILD"
+cp "$HERE/INSTALL.md" "$OUT/README.md"
 cp "$KO" "$OUT/bin/"
 chmod +x "$OUT/inkdrv.sh"
 (cd "$OUT" && find . -type f ! -name MD5SUMS | sort | xargs md5sum > MD5SUMS)

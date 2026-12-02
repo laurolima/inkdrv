@@ -357,9 +357,18 @@ function Drv:deactivate()
     return true
 end
 
+function Drv:version()
+    local f = io.open(self.dir .. "/BUILD", "r") or io.open(self.dir .. "/VERSION", "r")
+    if not f then return "?" end
+    local v = f:read("*l")
+    f:close()
+    return v or "?"
+end
+
 function Drv:status()
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
+    add("inkdrv " .. self:version() .. ".")
     if not self.active then
         add("Off.")
     else

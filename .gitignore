@@ -16,3 +16,6 @@ __pycache__/
 
 # Plugin package (koplugin/build.sh)
 /koplugin/dist/
+
+# Releases (release.sh)
+/dist/
