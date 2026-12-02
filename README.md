@@ -1,5 +1,26 @@
 # inkdrv
 
+Fast e-ink refresh for the **Kindle Basic 3** (10th generation, firmware 5.16.21) in **KOReader**.
+
+inkdrv is a Linux kernel module (a C shim around a `no_std` Rust core) that borrows the Kindle's e-ink controller from Amazon's driver while pages and menus change. It drives only the pixels that change, 136 times a second, with per-pixel pushes the controller plays in hardware:
+- **black and white**, with blue-noise dithering;
+- or **8 gray tones**, from a camera-measured model of this panel.
+
+Typical results on the device:
+- a change starts on the panel ~30 ms after KOReader asks (~16 ms to take the display over after a pause);
+- trails at the camera's noise floor;
+- the screen handed back to the stock driver, picture included, for its flashing refreshes.
+
+- **Install:** download `inkdrv-<version>.zip` from the releases, unzip it at the Kindle's root, restart KOReader and tick **Screen → Fast refresh (inkdrv)**. Details and troubleshooting: [koplugin/INSTALL.md](koplugin/INSTALL.md).
+- **Build:** see "Build" below, and `release.sh`.
+- **License:** GPL-2.0 ([LICENSE](LICENSE)).
+
+Only this device and firmware are supported; the plugin checks and refuses anything else. Use at your own risk: it drives the display hardware directly.
+
+The rest of this file is the development record: phases, measurements, procedures.
+
+---
+
 A per-pixel e-ink drive for the Kindle Basic 3. It borrows the i.MX6SLL EPDC from Amazon's `mxc_epdc_v2_fb` while a client holds `/dev/inkdrv`, and hands it back for stock refreshes.
 
 The waveform is a library of drive sequences. The CPU writes each pixel's working-buffer entry (row + LUT) once per change, and the hardware plays it. There's no PXP, and unchanged pixels are never driven.
@@ -18,6 +39,8 @@ The plan is in `~/.claude/plans/let-s-plan-a-full-logical-penguin-of-7837f215-fd
 | `probe/` | Phase 0 hardware probes (`inkprobe.ko`, `session.sh`, `mkwfm.py`) |
 
 ## Build (in the `dev` toolbox)
+
+Scripts that reach the Kindle use `KINDLE_SSH` (default `root@kindle`): set it, e.g. `export KINDLE_SSH=root@192.0.2.10`, or define a `kindle` host in `~/.ssh/config`. KOReader's SSH server listens on port 2222.
 
 ```sh
 export KBUILD=<scratch>/kbuild
